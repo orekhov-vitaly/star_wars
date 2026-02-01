@@ -1,0 +1,341 @@
+@font-face {
+    font-family: Roboto; /* set name */
+    src: url(/public/fonts/Roboto.ttf); /* url of the font */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    min-height: 100vh;
+    font-size: 16px;
+}
+
+a {
+    color: rgb(255, 197, 0);
+}
+
+body {
+    margin: 0;
+    font-family: "Roboto", sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    background: url("./assets/images/sky.jpg");
+    background-attachment: fixed;
+    color: rgb(255, 197, 0);
+    font-size: 1.6rem;
+}
+
+#root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(6, 4, 19, 0.6);
+}
+
+header {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    margin: 20px 30px 0;
+    background: linear-gradient(
+        90deg,
+        rgba(100, 100, 100, 0),
+        rgba(100, 100, 100, 0.8),
+        rgba(100, 100, 100, 0)
+    );
+    z-index: 1000;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 197, 0, 0),
+        rgba(255, 197, 0, 0.7),
+        rgba(255, 197, 0, 0)
+    );
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 197, 0, 0),
+        rgba(255, 197, 0, 0.7),
+        rgba(255, 197, 0, 0)
+    );
+}
+
+.header-logo {
+    height: 50px;
+}
+.header-logo img {
+    height: 100%;
+}
+
+.nav-list {
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+.nav-item {
+    position: relative;
+    padding: 5px;
+    margin: 0 5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-item > span {
+    position: relative;
+}
+
+.nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgb(255, 197, 0);
+}
+
+.nav-item > span > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #000;
+    width: 0;
+    overflow: hidden;
+    background-color: rgb(255, 197, 0);
+    transition: all 0.2s;
+}
+
+.nav-item:hover > span > span {
+    width: 100%;
+}
+
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.main-hero-name {
+    text-align: center;
+}
+
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.home .hero {
+    width: 380px;
+    height: 240px;
+    border: 1px solid rgb(255, 197, 0);
+}
+
+.home .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dream-team-section {
+    width: 800px;
+}
+
+.dream-team-section h2 {
+    text-align: center;
+}
+
+.dream-team {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dream-team .dream-item {
+    position: relative;
+    width: 260px;
+    height: 200px;
+    border: 1px solid rgb(255, 197, 0);
+    overflow: hidden;
+    transition: all 0.08s;
+}
+
+.dream-team .dream-item:hover {
+    transform: scale(1.05);
+}
+
+.dream-team .dream-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dream-team .dream-item .dream-item-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 10px 10px;
+    text-align: center;
+    background: linear-gradient(
+        to top,
+        rgba(6, 4, 19, 0.7) 0,
+        rgba(6, 4, 19, 0.7) 60%,
+        rgba(6, 4, 19, 0) 100%
+    );
+    transform: translateY(100%);
+    transition: all 0.3s;
+}
+
+.dream-team .dream-item:hover .dream-item-info {
+    transform: translateY(0);
+}
+
+.far-galaxy {
+    position: relative;
+    font-size: 6vw;
+    width: 98vw;
+    height: 25vw;
+    overflow: hidden;
+    perspective: 9vw;
+}
+
+.far-galaxy .far-galaxy-content {
+    position: absolute;
+    bottom: 0;
+    transform-origin: bottom;
+    animation: move 90s linear;
+    animation-iteration-count: infinite;
+}
+
+.far-galaxy .far-galaxy-content img {
+    width: 100%;
+}
+
+@keyframes move {
+    from {
+        transform: rotateX(30deg) translateY(98%);
+    }
+    to {
+        transform: rotateX(30deg) translateY(-40%);
+    }
+}
+
+footer {
+    padding: 30px 0;
+}
+
+.companies {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+}
+
+.companies > div {
+    height: 50px;
+}
+
+.companies > div img {
+    width: 100%;
+    height: 100%;
+}
+
+.rights {
+    text-align: center;
+}
+
+.about-page {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0 40px;
+    padding: 40px 0;
+}
+
+.hero-description {
+    position: relative;
+    width: 45%;
+    z-index: 1;
+}
+
+.hero-description .name {
+    font-size: 2rem;
+    font-weight: 900;
+}
+
+.hero-avatar {
+    position: relative;
+    width: 50%;
+    height: 46vw;
+    margin: 0 -5% 0 -10%;
+    z-index: 0;
+}
+
+.hero-avatar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("/src/assets/images/about-background.jpg") no-repeat center/220%;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 1), inset 0 0 100px rgba(0, 0, 0, 1);
+    border-radius: 20vw;
+    z-index: -1;
+    opacity: .6;
+}
+
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hero-info {
+    position: relative;
+    width: 25%;
+    z-index: 1;
+}
+
+.hero-info > div {
+    margin: 0 0 10px;
+}
+
+.hero-info .label {
+    margin: 0;
+}
+
+.hero-info .content {
+    margin: 0;
+    font-size: 2rem;
+}
